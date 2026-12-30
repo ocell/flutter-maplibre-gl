@@ -5,3 +5,16 @@ analyzer:
     deprecated_member_use: ignore
     deprecated_member_use_from_same_package: ignore
     strict_top_level_inference: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+# Repeated from the root file: the published package does not ship
+# ../analysis_options.yaml, and pub.dev checks formatting without it.
+formatter:
+  trailing_commas: preserve
