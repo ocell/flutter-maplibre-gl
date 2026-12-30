@@ -9,15 +9,9 @@ class ScaleControlOptions extends JsObjectWrapper<ScaleControlOptionsJsImpl> {
   /// Unit of the distance (e.g. "metric", "imperial", or "nautical").
   String get unit => jsObject.unit;
 
-  factory ScaleControlOptions({
-    num? maxWidth,
-    String? unit,
-  }) {
+  factory ScaleControlOptions({num? maxWidth, String? unit}) {
     return ScaleControlOptions.fromJsObject(
-      ScaleControlOptionsJsImpl(
-        maxWidth: maxWidth,
-        unit: unit,
-      ),
+      ScaleControlOptionsJsImpl(maxWidth: maxWidth, unit: unit),
     );
   }
 
@@ -30,15 +24,15 @@ class ScaleControlOptions extends JsObjectWrapper<ScaleControlOptionsJsImpl> {
 /// Displays the ratio of a distance on the map to the corresponding distance
 /// on the ground. You can change units dynamically via [setUnit].
 class ScaleControl extends JsObjectWrapper<ScaleControlJsImpl> {
-  /// Access to the underlying JS options.
-  ScaleControlOptions get options =>
-      ScaleControlOptions.fromJsObject(jsObject.options);
+  /// Access to the underlying JS options, or null if created with defaults.
+  ScaleControlOptions? get options {
+    final opts = jsObject.options;
+    return opts != null ? ScaleControlOptions.fromJsObject(opts) : null;
+  }
 
   /// Creates a new ScaleControl with the given [options].
   factory ScaleControl(ScaleControlOptions options) {
-    return ScaleControl.fromJsObject(
-      ScaleControlJsImpl(options.jsObject),
-    );
+    return ScaleControl.fromJsObject(ScaleControlJsImpl(options.jsObject));
   }
 
   /// Create a [ScaleControl] from an existing [ScaleControlJsImpl].
